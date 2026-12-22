@@ -1,0 +1,18 @@
+{
+  "name": "gkov-ua",
+  "version": "2.0.0",
+  "description": "GKOV UA - เว็บไซต์อับโหลดและแชร์ไฟล์แบบถาวรสำหรับ Render (รองรับ Cloudflare R2 / S3 และ Persistent Disk)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.700.0",
+    "@aws-sdk/s3-request-presigner": "^3.700.0",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.2"
+  }
+}
