@@ -1,0 +1,21 @@
+# โหมดฟรี 100% + เก็บไฟล์ถาวร 10 GB (ใช้คู่กับ Backblaze B2 หรือ Cloudflare R2)
+services:
+  - type: web
+    name: gkov-ua
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MAX_FILE_SIZE_GB
+        value: "10"
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: S3_REGION
+        value: auto
