@@ -59,14 +59,14 @@
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-100">
   <div class="mx-auto flex min-h-screen max-w-4xl flex-col px-4 py-6 sm:px-6 sm:py-10">
     <!-- Top Header -->
-    <header class="mb-8 flex items-center justify-between gap-4">
+    <header id="siteHeader" class="mb-8 flex items-center justify-between gap-4">
       <a href="/" class="group flex items-center gap-3 text-left focus:outline-none">
         <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/25 border border-sky-400/30 shadow-lg shadow-sky-900/30 transition group-hover:scale-105">
           <i data-lucide="cloud-upload" class="h-6 w-6 text-sky-300"></i>
         </div>
         <div>
           <h1 class="text-2xl font-extrabold tracking-tight brand-gradient leading-none">GKOV UA</h1>
-          <p class="mt-1 text-xs text-slate-400">ระบบฝากและแชร์ไฟล์ถาวร สูงสุด 10 GB</p>
+          <p class="mt-1 text-xs text-slate-400">ระบบฝากและแชร์ไฟล์ถาวร อย่าเกิน 100 GB</p>
         </div>
       </a>
 
@@ -93,7 +93,7 @@
             </div>
             <div class="inline-flex items-center gap-2 self-start rounded-full border border-sky-400/25 bg-sky-500/10 px-3.5 py-1.5 text-xs font-semibold text-sky-300">
               <i data-lucide="hard-drive" class="h-3.5 w-3.5"></i>
-              <span>ไม่เกิน 10 GB</span>
+              <span>อย่าเกิน 100 GB</span>
             </div>
           </div>
 
@@ -102,7 +102,7 @@
             id="dropzone"
             role="button"
             tabindex="0"
-            aria-label="อับโหลดไฟล์ ไม่เกิน 10 GB"
+            aria-label="อับโหลดไฟล์ อย่าเกิน 100 GB"
             class="group relative flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-600/80 bg-slate-900/50 px-6 py-12 text-center transition duration-200 hover:border-sky-400/70 hover:bg-slate-800/40 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
           >
             <input id="fileInput" type="file" multiple class="hidden" />
@@ -112,7 +112,7 @@
             <p class="text-base font-semibold text-white sm:text-lg">
               คลิกเพื่ออับโหลดไฟล์ หรือลากไฟล์มาวางที่นี่
             </p>
-            <p class="mt-1.5 text-sm text-slate-400">รองรับทุกนามสกุลไฟล์ • ขนาดสูงสุด <span class="font-semibold text-sky-300">10 GB</span> ต่อไฟล์</p>
+            <p class="mt-1.5 text-sm text-slate-400">รองรับทุกนามสกุลไฟล์ • ขนาด <span class="font-semibold text-sky-300">อย่าเกิน 100 GB</span> ต่อไฟล์</p>
             <span class="btn-primary mt-5 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white">
               <i data-lucide="plus" class="h-4 w-4"></i>
               <span>เลือกไฟล์</span>
@@ -138,7 +138,7 @@
           <div class="mt-6 rounded-2xl border border-slate-700/60 bg-slate-900/40 p-4">
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
               <span class="font-medium text-slate-300">พื้นที่ใช้งานบนเซิร์ฟเวอร์</span>
-              <span id="storageText" class="font-semibold text-slate-300">0 KB / 10 GB</span>
+              <span id="storageText" class="font-semibold text-slate-300">0 KB / 100 GB</span>
             </div>
             <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-800">
               <div id="storageBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-400 transition-all duration-300" style="width: 0%"></div>
@@ -179,86 +179,31 @@
           <div id="fileList" class="space-y-3"></div>
         </div>
       </section>
-
-      <!-- Download View -->
-      <section id="downloadView" class="hidden animate-in">
-        <div class="glass-card mx-auto max-w-2xl rounded-3xl p-6 text-center sm:p-10">
-          <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/25 border border-sky-400/30 shadow-lg shadow-sky-900/30">
-            <i data-lucide="file-down" class="h-8 w-8 text-sky-300"></i>
-          </div>
+      <!-- Download View (Minimal: ชื่อเว็บไซต์ / กดตรงนี้เพื่อดาวน์โหลด / ชื่อไฟล์ / ขนาดไฟล์) -->
+      <section id="downloadView" class="hidden animate-in flex min-h-[75vh] items-center justify-center">
+        <div class="glass-card w-full max-w-md rounded-3xl p-8 text-center sm:p-10">
           <h2 class="text-3xl font-extrabold tracking-tight brand-gradient sm:text-4xl">GKOV UA</h2>
-          <p class="mt-2 text-sm text-slate-400">หน้าดาวน์โหลดไฟล์</p>
 
-          <div id="downloadCardFound" class="mt-8 space-y-6">
+          <div id="downloadCardFound" class="mt-8 space-y-4">
             <a
               id="downloadActionBtn"
               href="#"
-              class="btn-primary group flex w-full flex-col items-center justify-center gap-3 rounded-2xl px-6 py-7 text-center text-white focus:outline-none focus:ring-4 focus:ring-sky-500/30"
+              class="btn-primary inline-flex w-full items-center justify-center rounded-2xl px-6 py-4 text-lg font-bold text-white focus:outline-none focus:ring-4 focus:ring-sky-500/30"
             >
-              <span class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/15 transition group-hover:scale-110">
-                <i data-lucide="download" class="h-6 w-6"></i>
-              </span>
-              <span class="text-lg font-bold sm:text-xl">
-                กดตรงนี้เพื่อดาวน์โหลดไฟล์
-              </span>
-              <span id="downloadFileName" class="max-w-full break-all rounded-xl bg-black/25 px-4 py-1.5 text-sm font-medium text-sky-100 sm:text-base">
-                -
-              </span>
+              กดตรงนี้เพื่อดาวน์โหลด
             </a>
-
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div class="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4">
-                <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">ขนาดไฟล์</p>
-                <p id="downloadSizePrimary" class="mt-1 text-xl font-extrabold text-sky-300">-</p>
-              </div>
-              <div class="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4">
-                <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">หน่วย MB / KB</p>
-                <p id="downloadSizeAlt" class="mt-1 text-sm font-semibold text-slate-200">-</p>
-              </div>
-              <div class="rounded-2xl border border-slate-700/70 bg-slate-900/60 p-4">
-                <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">ขีดจำกัดระบบ</p>
-                <p class="mt-1 text-sm font-semibold text-indigo-300">ไม่เกิน 10 GB</p>
-              </div>
-            </div>
-
-            <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:justify-center">
-              <button
-                type="button"
-                id="downloadCopyLinkBtn"
-                class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-600/80 bg-slate-800/80 px-5 py-2.5 text-sm font-semibold text-slate-100 transition hover:border-sky-400/60 hover:bg-slate-700/80"
-              >
-                <i data-lucide="link" class="h-4 w-4 text-sky-300"></i>
-                <span>คัดลอกลิ้ง</span>
-              </button>
-              <a
-                href="/"
-                class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/60 px-5 py-2.5 text-sm font-medium text-slate-300 transition hover:border-slate-500 hover:text-white"
-              >
-                <i data-lucide="arrow-left" class="h-4 w-4"></i>
-                <span>กลับหน้าอับโหลดไฟล์</span>
-              </a>
-            </div>
+            <p id="downloadFileName" class="break-all text-base font-semibold text-white sm:text-lg">-</p>
+            <p id="downloadSizePrimary" class="text-sm font-semibold text-sky-300">-</p>
           </div>
 
-          <div id="downloadCardMissing" class="mt-8 hidden space-y-5">
-            <div class="rounded-2xl border border-rose-500/30 bg-rose-500/10 p-6">
-              <i data-lucide="file-warning" class="mx-auto mb-3 h-10 w-10 text-rose-300"></i>
-              <p class="text-base font-semibold text-rose-100">ไม่พบไฟล์ที่ต้องการดาวน์โหลด</p>
-              <p class="mt-1 text-sm text-rose-200/80">ลิงก์อาจไม่ถูกต้อง หรือไฟล์ถูกลบออกจากเซิร์ฟเวอร์แล้ว</p>
-            </div>
-            <a
-              href="/"
-              class="btn-primary inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-white"
-            >
-              <i data-lucide="arrow-left" class="h-4 w-4"></i>
-              <span>กลับหน้าอับโหลดไฟล์</span>
-            </a>
+          <div id="downloadCardMissing" class="mt-8 hidden">
+            <p class="text-base font-semibold text-rose-200">ไม่พบไฟล์ที่ต้องการดาวน์โหลด</p>
           </div>
         </div>
       </section>
     </main>
 
-    <footer class="mt-10 pb-2 text-center text-xs text-slate-500">
+    <footer id="siteFooter" class="mt-10 pb-2 text-center text-xs text-slate-500">
       GKOV UA • แสดงขนาดไฟล์อัตโนมัติ (KB / MB / GB)
     </footer>
   </div>
@@ -274,7 +219,7 @@
   </div>
 
   <script>
-    let maxBytes = 10 * 1024 * 1024 * 1024;
+    let maxBytes = 25 * 1024 * 1024 * 1024;
     let storageMode = 'disk';
     let files = [];
     let activeDownloadId = null;
@@ -381,8 +326,8 @@
       const storageBar = document.getElementById('storageBar');
 
       const totalBytes = files.reduce((sum, f) => sum + (Number(f.size) || 0), 0);
-      const usedPct = Math.min(100, (totalBytes / maxBytes) * 100);
-      storageText.textContent = `${formatSize(totalBytes)} / 10 GB`;
+      const usedPct = Math.min(100, (totalBytes / (100 * 1024 * 1024 * 1024)) * 100);
+      storageText.textContent = `${formatSize(totalBytes)} / 100 GB`;
       storageBar.style.width = `${totalBytes > 0 ? Math.max(usedPct, 1.5) : 0}%`;
 
       countLabel.textContent = `ทั้งหมด ${files.length} ไฟล์`;
@@ -458,7 +403,7 @@
         if (!res.ok) return;
         const cfg = await res.json();
         storageMode = cfg.storageMode || 'disk';
-        maxBytes = (cfg.maxGb || 10) * 1024 * 1024 * 1024;
+        maxBytes = (cfg.maxGb || 25) * 1024 * 1024 * 1024;
         const badgeText = document.getElementById('storageBadgeText');
         if (badgeText && cfg.persistentLabel) {
           badgeText.textContent = cfg.persistentLabel;
@@ -481,6 +426,8 @@
 
     async function loadDownloadPage(id) {
       activeDownloadId = id;
+      document.getElementById('siteHeader')?.classList.add('hidden');
+      document.getElementById('siteFooter')?.classList.add('hidden');
       document.getElementById('uploadView').classList.add('hidden');
       document.getElementById('downloadView').classList.remove('hidden');
 
@@ -496,8 +443,7 @@
         cardMissing.classList.add('hidden');
         document.getElementById('downloadFileName').textContent = file.name;
         document.getElementById('downloadSizePrimary').textContent = formatSize(file.size);
-        document.getElementById('downloadSizeAlt').textContent = formatSizeSecondary(file.size);
-        document.getElementById('downloadActionBtn').href = `/api/download/${encodeURIComponent(file.id)}`;
+                document.getElementById('downloadActionBtn').href = `/api/download/${encodeURIComponent(file.id)}`;
         document.title = `GKOV UA - ดาวน์โหลด ${file.name}`;
       } catch {
         cardFound.classList.add('hidden');
@@ -560,7 +506,7 @@
       if (incoming.length === 0) return;
 
       if (incoming.some((f) => f.size > maxBytes)) {
-        showToast('ไฟล์มีขนาดเกิน 10 GB ไม่สามารถอับโหลดได้', 'error');
+        showToast('ไฟล์มีขนาดเกิน 25 GB ไม่สามารถอับโหลดได้', 'error');
         return;
       }
 
@@ -645,10 +591,7 @@
       const fileListEl = document.getElementById('fileList');
 
       document.getElementById('refreshBtn').addEventListener('click', fetchFiles);
-      document.getElementById('downloadCopyLinkBtn').addEventListener('click', (e) => {
-        if (activeDownloadId) handleCopyLink(activeDownloadId, e.currentTarget);
-      });
-
+      
       dropzone.addEventListener('click', () => fileInput.click());
       dropzone.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
