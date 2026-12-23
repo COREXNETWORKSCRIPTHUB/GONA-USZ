@@ -14,7 +14,7 @@ const { getSignedUrl } = require('@aws-sdk/s3-request-presigner');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-const MAX_GB = Number(process.env.MAX_FILE_SIZE_GB || 10);
+const MAX_GB = Number(process.env.MAX_FILE_SIZE_GB || 100);
 const MAX_BYTES = MAX_GB * 1024 * 1024 * 1024;
 
 // โหมด 1: Cloudflare R2 / S3-compatible (ถาวรแม้ใช้ Render Free และไม่กินดิสก์/แบนด์วิดท์ของ Render)
